@@ -16,21 +16,17 @@ export default function Dashboard() {
 
   const completed =
     projects.filter(
-      (p) =>
-        p.status === "Completed"
+      (p) => p.status === "Completed"
     ).length;
 
   const active =
     projects.filter(
-      (p) =>
-        p.status ===
-        "In Progress"
+      (p) => p.status === "In Progress"
     ).length;
 
   const onHold =
     projects.filter(
-      (p) =>
-        p.status === "On Hold"
+      (p) => p.status === "On Hold"
     ).length;
 
   useEffect(() => {
@@ -48,11 +44,8 @@ export default function Dashboard() {
     }
   }
 
-  async function handleAdd(
-    project
-  ) {
+  async function handleAdd(project) {
     await addProject(project);
-
     loadProjects();
   }
 
@@ -70,45 +63,14 @@ export default function Dashboard() {
 
   async function handleDelete(id) {
     await deleteProject(id);
-
     loadProjects();
   }
 
-  function handleLogout() {
-    localStorage.removeItem(
-      "token"
-    );
-
-    window.location.href =
-      "/login";
-  }
-
-  <div className="min-h-screen bg-slate-900 text-white">
-  <Navbar />
-
-  <main className="mx-auto max-w-6xl p-6"></main>
-
   return (
     <div className="min-h-screen bg-slate-900 text-white">
-      <header className="border-b border-slate-700">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <h1 className="text-4xl font-bold text-blue-400">
-            DevTrack 🚀
-          </h1>
-
-          <button
-            onClick={handleLogout}
-            className="rounded bg-red-600 px-4 py-2 hover:bg-red-700"
-          >
-            Logout
-          </button>
-        </div>
-      </header>
+      <Navbar />
 
       <main className="mx-auto max-w-6xl p-6">
-
-        {/* Analytics */}
-
         <div className="mb-8 grid gap-4 md:grid-cols-4">
           <div className="rounded-lg bg-slate-800 p-4">
             <h3 className="text-slate-400">
@@ -169,12 +131,8 @@ export default function Dashboard() {
               {projects.map(
                 (project) => (
                   <ProjectCard
-                    key={
-                      project.id
-                    }
-                    project={
-                      project
-                    }
+                    key={project.id}
+                    project={project}
                     onDelete={
                       handleDelete
                     }
@@ -190,3 +148,4 @@ export default function Dashboard() {
       </main>
     </div>
   );
+}
