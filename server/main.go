@@ -48,6 +48,7 @@ func main() {
 
 	r.Use(cors.New(cors.Config{
 		AllowOrigins: []string{
+			"https://dev-track-zeta-bice.vercel.app",
 			"https://dev-track-mad-nova.vercel.app",
 		},
 		AllowMethods: []string{
