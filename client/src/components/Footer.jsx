@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="border-t border-slate-700 py-6 text-center text-slate-400">
-      © 2026 DevTrack | Built with React, Go, and PostgreSQL
+      © 2026 DevTrack Zackery Clayton | Built with React, Go, and PostgreSQL
     </footer>
   );
 }

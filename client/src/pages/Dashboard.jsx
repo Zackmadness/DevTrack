@@ -9,6 +9,7 @@ import {
 import ProjectCard from "../components/ProjectCard";
 import ProjectForm from "../components/ProjectForm";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 export default function Dashboard() {
   const [projects, setProjects] =
@@ -145,6 +146,7 @@ export default function Dashboard() {
             </div>
           )}
         </div>
+          <Footer />
       </main>
     </div>
   );
