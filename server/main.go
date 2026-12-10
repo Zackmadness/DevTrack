@@ -201,6 +201,7 @@ func main() {
 			id,
 			name,
 			description,
+			status,
 			user_id
 		FROM projects
 		WHERE user_id = $1
@@ -227,6 +228,7 @@ func main() {
 				&project.ID,
 				&project.Name,
 				&project.Description,
+				&project.Status,
 				&project.UserID,
 			)
 
@@ -272,33 +274,35 @@ func main() {
 		err := database.DB.QueryRow(
 			context.Background(),
 			`
-		INSERT INTO projects
-(
-    name,
-    description,
-    status,
-    user_id
-)
-VALUES
-(
-    $1,
-    $2,
-    $3,
-    $4
-)
-RETURNING id
-		`,
+        INSERT INTO projects
+        (
+            name,
+            description,
+            status,
+            user_id
+        )
+        VALUES
+        (
+            $1,
+            $2,
+            $3,
+            $4
+        )
+        RETURNING id
+        `,
 			project.Name,
 			project.Description,
+			project.Status,
 			project.UserID,
-		).Scan(
-			&project.ID,
-		)
+		).Scan(&project.ID)
 
 		if err != nil {
+			log.Println("CREATE PROJECT ERROR:", err)
+
 			c.JSON(http.StatusInternalServerError, gin.H{
 				"error": err.Error(),
 			})
+
 			return
 		}
 
@@ -328,6 +332,7 @@ RETURNING id
 		SET
 			name = $1,
 			description = $2
+			status = $3
 		WHERE
 			id = $3
 		AND
@@ -335,6 +340,7 @@ RETURNING id
 		`,
 			project.Name,
 			project.Description,
+			project.Status,
 			id,
 			userID,
 		)
