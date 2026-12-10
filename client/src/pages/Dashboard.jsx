@@ -8,6 +8,7 @@ import {
 
 import ProjectCard from "../components/ProjectCard";
 import ProjectForm from "../components/ProjectForm";
+import Navbar from "../components/Navbar";
 
 export default function Dashboard() {
   const [projects, setProjects] =
@@ -81,6 +82,11 @@ export default function Dashboard() {
     window.location.href =
       "/login";
   }
+
+  <div className="min-h-screen bg-slate-900 text-white">
+  <Navbar />
+
+  <main className="mx-auto max-w-6xl p-6"></main>
 
   return (
     <div className="min-h-screen bg-slate-900 text-white">
