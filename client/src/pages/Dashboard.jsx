@@ -72,7 +72,7 @@ export default function Dashboard() {
       <Navbar />
 
       <main className="mx-auto max-w-6xl p-6">
-        <div className="mb-8 grid gap-4 md:grid-cols-4">
+        <div className="mb-8 grid gap-4 text-white md:grid-cols-4">
           <div className="rounded-lg bg-slate-800 p-4">
             <h3 className="text-slate-400">
               Total Projects
