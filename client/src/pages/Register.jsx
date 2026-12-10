@@ -22,7 +22,7 @@ export default function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/register",
+        "https://devtrack-998a.onrender.com/register",
         {
           method: "POST",
           headers: {
